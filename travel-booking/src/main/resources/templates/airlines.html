@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Airlines</title></head>
+<body>
+  <h1>Airlines</h1>
+  <table border="1">
+    <tr><th>Code</th><th>Name</th><th>Country</th></tr>
+    <tr th:each="a : ${airlines}">
+      <td th:text="${a.airlineCode}"></td>
+      <td th:text="${a.airlineName}"></td>
+      <td th:text="${a.country}"></td>
+    </tr>
+  </table>
+</body>
+</html>
