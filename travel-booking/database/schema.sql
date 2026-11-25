@@ -161,4 +161,3 @@ CREATE TABLE Payment (
     CONSTRAINT chk_payment_method  CHECK (payment_method IN ('Credit Card', 'Debit Card', 'PayPal', 'Bank Transfer')),
     CONSTRAINT chk_payment_status  CHECK (payment_status IN ('Pending', 'Completed', 'Refunded', 'Failed'))
 );
-

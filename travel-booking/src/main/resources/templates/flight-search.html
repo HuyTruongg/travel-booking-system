@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Search Flights</title></head>
+<body>
+  <h1>Search Flights</h1>
+
+  <form action="/flights/search" method="get">
+    From: <input type="text" name="from" th:value="${from}" required>
+    To: <input type="text" name="to" th:value="${to}" required>
+    Date: <input type="date" name="date" th:value="${date}" required>
+    Passengers: <input type="number" name="passengers" min="1" th:value="${passengers}" required>
+    Sort by:
+    <select name="sort">
+      <option value="price" th:selected="${sort == 'price'}">Lowest price</option>
+      <option value="time" th:selected="${sort == 'time'}">Earliest departure</option>
+    </select>
+    <button type="submit">Search</button>
+  </form>
+
+  <p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+  <p th:if="${flights != null and flights.isEmpty()}">No flights found for this route and date.</p>
+
+  <table border="1" th:if="${flights != null and !flights.isEmpty()}">
+    <tr>
+      <th>Airline</th><th>Flight</th><th>From</th><th>To</th>
+      <th>Departs</th><th>Arrives</th><th>Price (per person)</th><th>Seats left</th>
+    </tr>
+    <tr th:each="f : ${flights}">
+      <td th:text="${f.airlineName}"></td>
+      <td th:text="${f.flightNumber}"></td>
+      <td th:text="${f.departureCity}"></td>
+      <td th:text="${f.arrivalCity}"></td>
+      <td th:text="${#temporals.format(f.departureTime, 'MMM d, HH:mm')}"></td>
+      <td th:text="${#temporals.format(f.arrivalTime, 'MMM d, HH:mm')}"></td>
+      <td th:text="${'$' + f.basePrice}"></td>
+      <td th:text="${f.availableSeats}"></td>
+    </tr>
+  </table>
+</body>
+</html>

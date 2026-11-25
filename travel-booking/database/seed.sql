@@ -49,7 +49,7 @@ INSERT INTO Airline (airline_id, airline_code, airline_name, country) VALUES
     (14, 'QF', 'Qantas', 'Australia'),
     (15, 'SQ', 'Singapore Airlines', 'Singapore');
 
--- Flight (20 rows)
+-- Flight (21 rows)
 INSERT INTO Flight (flight_id, airline_id, flight_number, departure_city, arrival_city, departure_time, arrival_time, base_price, available_seats) VALUES
     (1, 1, 'UA1520', 'San Jose', 'New York', '2026-12-18 07:00:00', '2026-12-18 15:35:00', 289.00, 112),
     (2, 1, 'UA1521', 'New York', 'San Jose', '2026-12-26 09:15:00', '2026-12-26 12:40:00', 275.00, 98),
@@ -70,7 +70,8 @@ INSERT INTO Flight (flight_id, airline_id, flight_number, departure_city, arriva
     (17, 14, 'QF0074', 'San Francisco', 'Sydney', '2027-01-16 21:30:00', '2027-01-18 06:45:00', 1199.00, 210),
     (18, 15, 'SQ0031', 'San Francisco', 'Singapore', '2027-01-18 09:40:00', '2027-01-19 18:55:00', 1129.00, 220),
     (19, 2, 'AA2211', 'Chicago', 'Los Angeles', '2026-12-24 16:00:00', '2026-12-24 18:40:00', 209.00, 133),
-    (20, 3, 'DL0459', 'Los Angeles', 'Seattle', '2026-12-29 14:20:00', '2026-12-29 17:05:00', 159.00, 81);
+    (20, 3, 'DL0459', 'Los Angeles', 'Seattle', '2026-12-29 14:20:00', '2026-12-29 17:05:00', 159.00, 81),
+    (21, 2, 'AA1450', 'San Jose', 'Los Angeles', '2026-12-21 06:00:00', '2026-12-21 07:20:00', 109.00, 95);
 
 -- Hotel (15 rows)
 INSERT INTO Hotel (hotel_id, hotel_name, street_address, city, star_rating, phone) VALUES
