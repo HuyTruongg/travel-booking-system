@@ -1,5 +1,4 @@
 #!/bin/bash
-# Start the existing application; never creates, drops, or reseeds a database.
 cd "$(dirname "$0")" || exit 1
 if ! /usr/libexec/java_home -v 25 >/dev/null 2>&1; then
   echo "Install JDK 25, then run this shortcut again."
@@ -8,7 +7,7 @@ if ! /usr/libexec/java_home -v 25 >/dev/null 2>&1; then
 fi
 export JAVA_HOME="$(/usr/libexec/java_home -v 25)"
 if [ ! -f local.properties ]; then
-  echo "Create local.properties using local.properties.example and your MySQL login."
+  echo "Create local.properties with your MySQL database URL, username, and password."
   read -r -p "Press Enter to close."
   exit 1
 fi

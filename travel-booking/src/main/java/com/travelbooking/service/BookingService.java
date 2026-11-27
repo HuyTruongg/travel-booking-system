@@ -35,7 +35,6 @@ public class BookingService {
         var oldRooms = bookings.bookedRooms(id);
         if (oldFlights.size()>1 || oldRooms.size()>1)
             throw new IllegalArgumentException("This booking has multiple flights or rooms. This simple editor supports one of each.");
-        // Lock old/new flights in a stable order. The transaction rolls back released seats on validation errors.
         var flightIds = new java.util.TreeSet<Integer>();
         for (var item : oldFlights) flightIds.add(((Number)item.get("flight_id")).intValue());
         if (f.flightId != null) flightIds.add(f.flightId);

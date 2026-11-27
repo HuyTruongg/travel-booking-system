@@ -2,7 +2,6 @@ package com.travelbooking.model;
 
 import java.time.LocalDate;
 
-/** One optional flight and one optional room keep the student booking form simple. */
 public class BookingForm {
     public Integer customerId;
     public Integer flightId;
