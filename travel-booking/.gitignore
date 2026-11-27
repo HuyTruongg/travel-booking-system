@@ -33,3 +33,5 @@ build/
 .vscode/
 local.properties
 Root_Account_Password.txt
+# Local Maven downloads
+.local-runtime/
