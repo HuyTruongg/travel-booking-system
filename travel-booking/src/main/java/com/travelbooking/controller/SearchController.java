@@ -1,5 +1,6 @@
 package com.travelbooking.controller;
 
+import com.travelbooking.model.RoomSearchResult;
 import com.travelbooking.model.FlightSearchResult;
 import com.travelbooking.service.SearchService;
 import org.springframework.stereotype.Controller;
@@ -48,5 +49,35 @@ public class SearchController {
         List<FlightSearchResult> flights = searchService.searchFlights(from, to, date, passengers, sort);
         model.addAttribute("flights", flights);
         return "flight-search";
+    }
+
+    @GetMapping("/hotels/search")
+    public String searchHotels(
+            @RequestParam(name = "city", required = false) String city,
+            @RequestParam(name = "checkIn", required = false) String checkIn,
+            @RequestParam(name = "checkOut", required = false) String checkOut,
+            @RequestParam(name = "guests", defaultValue = "1") int guests,
+            @RequestParam(name = "minStars", defaultValue = "1") int minStars,
+            Model model) throws SQLException {
+
+        model.addAttribute("city", city);
+        model.addAttribute("checkIn", checkIn);
+        model.addAttribute("checkOut", checkOut);
+        model.addAttribute("guests", guests);
+        model.addAttribute("minStars", minStars);
+
+        if (city == null) {
+            return "hotel-search";
+        }
+
+        String error = searchService.checkHotelSearch(city, checkIn, checkOut, guests, minStars);
+        if (error != null) {
+            model.addAttribute("error", error);
+            return "hotel-search";
+        }
+
+        List<RoomSearchResult> rooms = searchService.searchRooms(city, checkIn, checkOut, guests, minStars);
+        model.addAttribute("rooms", rooms);
+        return "hotel-search";
     }
 }

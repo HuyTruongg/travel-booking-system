@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Search Hotels</title>
+</head>
+
+<body>
+    <h1>Search Hotels</h1>
+
+    <form action="/hotels/search" method="get">
+        City: <input type="text" name="city" th:value="${city}" required>
+        Check-in: <input type="date" name="checkIn" th:value="${checkIn}" required>
+        Check-out: <input type="date" name="checkOut" th:value="${checkOut}" required>
+        Guests: <input type="number" name="guests" min="1" th:value="${guests}" required>
+        Min stars:
+        <select name="minStars">
+            <option value="1" th:selected="${minStars == 1}">Any</option>
+            <option value="2" th:selected="${minStars == 2}">2+</option>
+            <option value="3" th:selected="${minStars == 3}">3+</option>
+            <option value="4" th:selected="${minStars == 4}">4+</option>
+            <option value="5" th:selected="${minStars == 5}">5</option>
+        </select>
+        <button type="submit">Search</button>
+    </form>
+
+    <p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+    <p th:if="${rooms != null and rooms.isEmpty()}">No rooms available for these dates.</p>
+
+    <table border="1" th:if="${rooms != null and !rooms.isEmpty()}">
+        <tr>
+            <th>Hotel</th>
+            <th>Stars</th>
+            <th>Room</th>
+            <th>Type</th>
+            <th>Max guests</th>
+            <th>Price / night</th>
+            <th>Total for stay</th>
+        </tr>
+        <tr th:each="r : ${rooms}">
+            <td th:text="${r.hotelName}"></td>
+            <td th:text="${r.starRating}"></td>
+            <td th:text="${r.roomNumber}"></td>
+            <td th:text="${r.roomType}"></td>
+            <td th:text="${r.maxGuests}"></td>
+            <td th:text="${'$' + r.pricePerNight}"></td>
+            <td th:text="${'$' + r.totalPrice}"></td>
+        </tr>
+    </table>
+</body>
+
+</html>
