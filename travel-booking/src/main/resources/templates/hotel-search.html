@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
-<head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Search Hotels</title>
+<link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
+<nav><a href="/bookings">Bookings</a><a href="/flights/search">Flights</a><a href="/hotels/search">Hotels</a><a href="/airlines">Airlines</a></nav>
+
     <h1>Search Hotels</h1>
 
     <form action="/hotels/search" method="get">
@@ -24,11 +27,11 @@
         <button type="submit">Search</button>
     </form>
 
-    <p th:if="${error}" th:text="${error}" style="color:red"></p>
+    <p class="error" th:if="${error}" th:text="${error}"></p>
 
     <p th:if="${rooms != null and rooms.isEmpty()}">No rooms available for these dates.</p>
 
-    <table border="1" th:if="${rooms != null and !rooms.isEmpty()}">
+    <div class="table-scroll"><table th:if="${rooms != null and !rooms.isEmpty()}">
         <tr>
             <th>Hotel</th>
             <th>Stars</th>
@@ -47,7 +50,7 @@
             <td th:text="${'$' + r.pricePerNight}"></td>
             <td th:text="${'$' + r.totalPrice}"></td>
         </tr>
-    </table>
+    </table></div>
 </body>
 
 </html>

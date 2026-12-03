@@ -61,13 +61,13 @@ public class BookingController {
         var f = new BookingForm();
         f.customerId=((Number)b.get("customer_id")).intValue();
         if (!flights.isEmpty()) {
-            var row=flights.getFirst();
+            var row=flights.get(0);
             f.flightId=((Number)row.get("flight_id")).intValue();
             f.passengers=((Number)row.get("num_passengers")).intValue();
             f.seatClass=(String)row.get("seat_class");
         }
         if (!rooms.isEmpty()) {
-            var row=rooms.getFirst();
+            var row=rooms.get(0);
             f.roomId=((Number)row.get("room_id")).intValue();
             f.checkIn=LocalDate.parse(row.get("check_in_date").toString());
             f.checkOut=LocalDate.parse(row.get("check_out_date").toString());

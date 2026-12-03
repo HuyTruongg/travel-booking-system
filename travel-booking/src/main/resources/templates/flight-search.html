@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><title>Search Flights</title></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Search Flights</title><link rel="stylesheet" href="/style.css">
+</head>
 <body>
+<nav><a href="/bookings">Bookings</a><a href="/flights/search">Flights</a><a href="/hotels/search">Hotels</a><a href="/airlines">Airlines</a></nav>
+
   <h1>Search Flights</h1>
 
   <form action="/flights/search" method="get">
@@ -17,11 +20,11 @@
     <button type="submit">Search</button>
   </form>
 
-  <p th:if="${error}" th:text="${error}" style="color:red"></p>
+  <p class="error" th:if="${error}" th:text="${error}"></p>
 
   <p th:if="${flights != null and flights.isEmpty()}">No flights found for this route and date.</p>
 
-  <table border="1" th:if="${flights != null and !flights.isEmpty()}">
+  <div class="table-scroll"><table th:if="${flights != null and !flights.isEmpty()}">
     <tr>
       <th>Airline</th><th>Flight</th><th>From</th><th>To</th>
       <th>Departs</th><th>Arrives</th><th>Price (per person)</th><th>Seats left</th>
@@ -36,6 +39,6 @@
       <td th:text="${'$' + f.basePrice}"></td>
       <td th:text="${f.availableSeats}"></td>
     </tr>
-  </table>
+  </table></div>
 </body>
 </html>

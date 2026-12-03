@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Booking form | Travel Booking</title></head>
-<body><p><a href="/bookings">Bookings</a> | <a href="/airlines">Airlines</a></p><main>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Booking form | Travel Booking</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav><a href="/bookings">Bookings</a><a href="/flights/search">Flights</a><a href="/hotels/search">Hotels</a><a href="/airlines">Airlines</a></nav>
+<main>
 <h1 th:text="${bookingId == null ? 'New booking' : 'Edit booking #' + bookingId}"></h1>
-<p>Choose an existing customer and a flight, a hotel room, or both.</p><p th:if="${error}" th:text="${error}"></p>
+<p>Choose an existing customer and a flight, a hotel room, or both.</p><p class="error" th:if="${error}" th:text="${error}"></p>
 <form method="post" th:action="${bookingId == null ? '/bookings' : '/bookings/' + bookingId + '/edit'}" th:object="${form}">
 <div><p><label>Customer<select th:field="*{customerId}" required><option value="">Choose customer</option><option th:each="c : ${customers}" th:value="${c.customer_id}" th:text="${c.name}"></option></select></label></p></div>
 <div><section><h2>Flight (optional)</h2>

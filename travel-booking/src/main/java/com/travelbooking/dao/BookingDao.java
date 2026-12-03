@@ -24,7 +24,7 @@ public class BookingDao {
     public Map<String, Object> find(int id, boolean lock) {
         var rows = jdbc.queryForList("SELECT * FROM Booking WHERE booking_id=?" + (lock ? " FOR UPDATE" : ""), id);
         if (rows.isEmpty()) throw new IllegalArgumentException("Booking not found.");
-        return rows.getFirst();
+        return rows.get(0);
     }
     public List<Map<String, Object>> customers() {
         return jdbc.queryForList("SELECT customer_id, CONCAT(first_name,' ',last_name) AS name FROM Customer ORDER BY first_name");
@@ -44,12 +44,12 @@ public class BookingDao {
     public Map<String, Object> lockFlight(int id) {
         var rows = jdbc.queryForList("SELECT * FROM Flight WHERE flight_id=? FOR UPDATE", id);
         if (rows.isEmpty()) throw new IllegalArgumentException("Choose an existing flight.");
-        return rows.getFirst();
+        return rows.get(0);
     }
     public Map<String, Object> lockRoom(int id) {
         var rows = jdbc.queryForList("SELECT * FROM Room WHERE room_id=? FOR UPDATE", id);
         if (rows.isEmpty()) throw new IllegalArgumentException("Choose an existing room.");
-        return rows.getFirst();
+        return rows.get(0);
     }
     public boolean roomOverlaps(int roomId, int bookingId, BookingForm f) {
         return jdbc.queryForObject("""

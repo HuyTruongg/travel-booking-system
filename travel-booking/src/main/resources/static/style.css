@@ -1,0 +1,109 @@
+body {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  color: #243746;
+  background: #f4f9fc;
+}
+
+nav {
+  padding: 12px;
+  margin-bottom: 24px;
+  background: #194f78;
+  border: 1px solid #194f78;
+}
+
+nav a {
+  display: inline-block;
+  margin-right: 16px;
+  color: white;
+}
+
+a {
+  color: #245a91;
+}
+
+h1 {
+  font-size: 28px;
+  color: #194f78;
+}
+
+h2 {
+  margin-top: 28px;
+  font-size: 21px;
+  color: #146b68;
+}
+
+table {
+  width: 100%;
+  margin: 20px 0;
+  border-collapse: collapse;
+  border: 1px solid #c5d8e4;
+  background: white;
+}
+
+th, td {
+  padding: 9px;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+th {
+  background: #dcecf7;
+  color: #194f78;
+}
+
+form {
+  margin: 16px 0;
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  box-sizing: border-box;
+  margin: 4px 0 14px;
+  padding: 7px;
+  border: 1px solid #aaa;
+  font: inherit;
+}
+
+button {
+  padding: 8px 14px;
+  border: 1px solid #146b68;
+  background: #146b68;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0e514f;
+}
+
+.error {
+  color: #a02020;
+}
+
+.success {
+  color: #206030;
+}
+
+small {
+  color: #555;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+tr:nth-child(even) td {
+  background: #f0f6fa;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #237d9e;
+  outline-offset: 1px;
+}

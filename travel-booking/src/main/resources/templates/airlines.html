@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><title>Airlines</title></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Airlines</title><link rel="stylesheet" href="/style.css">
+</head>
 <body>
-  <a href="/bookings">Bookings &amp; payments</a>
+<nav><a href="/bookings">Bookings</a><a href="/flights/search">Flights</a><a href="/hotels/search">Hotels</a><a href="/airlines">Airlines</a></nav>
+
   <h1>Airlines</h1>
-  <table border="1">
+  <div class="table-scroll"><table>
     <tr><th>Code</th><th>Name</th><th>Country</th></tr>
     <tr th:each="a : ${airlines}">
       <td th:text="${a.airlineCode}"></td>
       <td th:text="${a.airlineName}"></td>
       <td th:text="${a.country}"></td>
     </tr>
-  </table>
+  </table></div>
 </body>
 </html>

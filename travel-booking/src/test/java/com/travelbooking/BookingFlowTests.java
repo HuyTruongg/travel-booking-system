@@ -40,7 +40,7 @@ class BookingFlowTests {
         f.customerId=jdbc.queryForObject("SELECT MIN(customer_id) FROM Customer",Integer.class);
         var ids=jdbc.queryForList("SELECT flight_id FROM Flight WHERE departure_time>CURRENT_TIMESTAMP AND available_seats>=3 ORDER BY flight_id LIMIT 1",Integer.class);
         assertFalse(ids.isEmpty(), "These integration tests need one future flight with three seats.");
-        f.flightId=ids.getFirst();
+        f.flightId=ids.get(0);
         return f;
     }
     private void rollback(Runnable task) {
@@ -68,7 +68,7 @@ class BookingFlowTests {
             assertThrows(IllegalArgumentException.class,() -> service.modify(id,f));
             service.cancel(id);
             assertEquals("Cancelled",bookings.find(id,false).get("booking_status"));
-            assertEquals("Refunded",payments.findByBooking(id).getFirst().get("payment_status"));
+            assertEquals("Refunded",payments.findByBooking(id).get(0).get("payment_status"));
             assertEquals(available,seats(f.flightId));
             assertThrows(IllegalArgumentException.class,() -> service.cancel(id));
             assertEquals(available,seats(f.flightId));
