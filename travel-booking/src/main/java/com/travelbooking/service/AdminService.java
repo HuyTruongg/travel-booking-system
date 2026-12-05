@@ -1,9 +1,11 @@
 package com.travelbooking.service;
 
+import com.travelbooking.dao.FlightDao;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
@@ -12,9 +14,11 @@ import java.util.Map;
 public class AdminService {
 
     private final JdbcTemplate jdbc;
+    private final FlightDao flightDao;
 
-    public AdminService(JdbcTemplate jdbc) {
+    public AdminService(JdbcTemplate jdbc, FlightDao flightDao) {
         this.jdbc = jdbc;
+        this.flightDao = flightDao;
     }
 
     public List<Map<String, Object>> findAllAirlines() {
@@ -53,8 +57,11 @@ public class AdminService {
             """);
     }
 
-    public void saveFlight(Integer id, int airlineId, String flightNumber,
-                           String departureCity, String arrivalCity,
+    public void saveFlight(Integer id,
+                           int airlineId,
+                           String flightNumber,
+                           String departureCity,
+                           String arrivalCity,
                            LocalDateTime departureTime,
                            LocalDateTime arrivalTime,
                            BigDecimal basePrice,
@@ -95,8 +102,12 @@ public class AdminService {
             """);
     }
 
-    public void saveHotel(Integer id, String hotelName, String address,
-                          String city, int starRating, String phone) {
+    public void saveHotel(Integer id,
+                          String hotelName,
+                          String address,
+                          String city,
+                          int starRating,
+                          String phone) {
 
         if (id == null) {
             jdbc.update("""
@@ -129,8 +140,11 @@ public class AdminService {
             """);
     }
 
-    public void saveRoom(Integer id, int hotelId, String roomNumber,
-                         String roomType, BigDecimal pricePerNight,
+    public void saveRoom(Integer id,
+                         int hotelId,
+                         String roomNumber,
+                         String roomType,
+                         BigDecimal pricePerNight,
                          int maxGuests) {
 
         if (id == null) {
@@ -165,7 +179,20 @@ public class AdminService {
     }
 
     public void deleteCustomer(int id) {
-        jdbc.update("DELETE FROM Customer WHERE customer_id = ?", id);
+        List<Map<String, Object>> flights = jdbc.queryForList("""
+            SELECT fb.flight_id, fb.num_passengers
+            FROM Flight_Booking fb
+            JOIN Booking b ON fb.booking_id = b.booking_id
+            WHERE b.customer_id = ?
+            AND b.booking_status <> 'Cancelled'
+            """, id);
+
+        returnSeats(flights);
+
+        jdbc.update(
+            "DELETE FROM Customer WHERE customer_id = ?",
+            id
+        );
     }
 
     public List<Map<String, Object>> findAllBookings() {
@@ -180,6 +207,35 @@ public class AdminService {
     }
 
     public void deleteBooking(int id) {
-        jdbc.update("DELETE FROM Booking WHERE booking_id = ?", id);
+        List<Map<String, Object>> flights = jdbc.queryForList("""
+            SELECT fb.flight_id, fb.num_passengers
+            FROM Flight_Booking fb
+            JOIN Booking b ON fb.booking_id = b.booking_id
+            WHERE fb.booking_id = ?
+            AND b.booking_status <> 'Cancelled'
+            """, id);
+
+        returnSeats(flights);
+
+        jdbc.update(
+            "DELETE FROM Booking WHERE booking_id = ?",
+            id
+        );
+    }
+
+    private void returnSeats(List<Map<String, Object>> flights) {
+        try {
+            for (Map<String, Object> flight : flights) {
+                int flightId = ((Number) flight.get("flight_id")).intValue();
+                int passengers = ((Number) flight.get("num_passengers")).intValue();
+
+                flightDao.changeSeats(flightId, passengers);
+            }
+        } catch (SQLException ex) {
+            throw new IllegalStateException(
+                    "Could not return the reserved flight seats.",
+                    ex
+            );
+        }
     }
 }

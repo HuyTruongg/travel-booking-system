@@ -65,4 +65,28 @@ public class FlightDao {
         }
         return results;
     }
+    public void changeSeats(int flightId, int delta) throws SQLException {
+        String sql = """
+            UPDATE Flight
+            SET available_seats = available_seats + ?
+            WHERE flight_id = ?
+            AND available_seats + ? >= 0
+            """;
+    
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, delta);
+            statement.setInt(2, flightId);
+            statement.setInt(3, delta);
+    
+            int rowsChanged = statement.executeUpdate();
+    
+            if (rowsChanged == 0) {
+                throw new IllegalArgumentException(
+                        "Flight was not found or the seat count cannot become negative."
+                );
+            }
+        }
+    }
 }

@@ -44,9 +44,15 @@ public class AdminController {
 
         try {
             adminService.saveAirline(id, code, name, country);
-            redirectAttributes.addFlashAttribute("message", "Airline saved successfully.");
-        } catch (DataAccessException ex) {
-            redirectAttributes.addFlashAttribute("error", "Could not save airline.");
+            redirectAttributes.addFlashAttribute(
+                    "message",
+                    "Airline saved successfully."
+            );
+        } catch (DataAccessException | IllegalArgumentException ex) {
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    "Could not save airline."
+            );
         }
 
         return "redirect:/admin";
@@ -59,7 +65,10 @@ public class AdminController {
 
         try {
             adminService.deleteAirline(id);
-            redirectAttributes.addFlashAttribute("message", "Airline deleted successfully.");
+            redirectAttributes.addFlashAttribute(
+                    "message",
+                    "Airline deleted successfully."
+            );
         } catch (DataAccessException ex) {
             redirectAttributes.addFlashAttribute(
                     "error",
@@ -100,9 +109,15 @@ public class AdminController {
                     availableSeats
             );
 
-            redirectAttributes.addFlashAttribute("message", "Flight saved successfully.");
+            redirectAttributes.addFlashAttribute(
+                    "message",
+                    "Flight saved successfully."
+            );
         } catch (DataAccessException | IllegalArgumentException ex) {
-            redirectAttributes.addFlashAttribute("error", "Could not save flight.");
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    "Could not save flight."
+            );
         }
 
         return "redirect:/admin";
@@ -115,7 +130,10 @@ public class AdminController {
 
         try {
             adminService.deleteFlight(id);
-            redirectAttributes.addFlashAttribute("message", "Flight deleted successfully.");
+            redirectAttributes.addFlashAttribute(
+                    "message",
+                    "Flight deleted successfully."
+            );
         } catch (DataAccessException ex) {
             redirectAttributes.addFlashAttribute(
                     "error",
@@ -146,9 +164,15 @@ public class AdminController {
                     phone
             );
 
-            redirectAttributes.addFlashAttribute("message", "Hotel saved successfully.");
+            redirectAttributes.addFlashAttribute(
+                    "message",
+                    "Hotel saved successfully."
+            );
         } catch (DataAccessException | IllegalArgumentException ex) {
-            redirectAttributes.addFlashAttribute("error", "Could not save hotel.");
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    "Could not save hotel."
+            );
         }
 
         return "redirect:/admin";
@@ -161,7 +185,10 @@ public class AdminController {
 
         try {
             adminService.deleteHotel(id);
-            redirectAttributes.addFlashAttribute("message", "Hotel deleted successfully.");
+            redirectAttributes.addFlashAttribute(
+                    "message",
+                    "Hotel deleted successfully."
+            );
         } catch (DataAccessException ex) {
             redirectAttributes.addFlashAttribute(
                     "error",
@@ -192,9 +219,15 @@ public class AdminController {
                     maxGuests
             );
 
-            redirectAttributes.addFlashAttribute("message", "Room saved successfully.");
+            redirectAttributes.addFlashAttribute(
+                    "message",
+                    "Room saved successfully."
+            );
         } catch (DataAccessException | IllegalArgumentException ex) {
-            redirectAttributes.addFlashAttribute("error", "Could not save room.");
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    "Could not save room."
+            );
         }
 
         return "redirect:/admin";
@@ -207,7 +240,10 @@ public class AdminController {
 
         try {
             adminService.deleteRoom(id);
-            redirectAttributes.addFlashAttribute("message", "Room deleted successfully.");
+            redirectAttributes.addFlashAttribute(
+                    "message",
+                    "Room deleted successfully."
+            );
         } catch (DataAccessException ex) {
             redirectAttributes.addFlashAttribute(
                     "error",
@@ -225,9 +261,15 @@ public class AdminController {
 
         try {
             adminService.deleteCustomer(id);
-            redirectAttributes.addFlashAttribute("message", "Customer deleted successfully.");
-        } catch (DataAccessException ex) {
-            redirectAttributes.addFlashAttribute("error", "Could not delete customer.");
+            redirectAttributes.addFlashAttribute(
+                    "message",
+                    "Customer deleted successfully."
+            );
+        } catch (DataAccessException | IllegalStateException ex) {
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    "Could not delete customer."
+            );
         }
 
         return "redirect:/admin";
@@ -240,9 +282,15 @@ public class AdminController {
 
         try {
             adminService.deleteBooking(id);
-            redirectAttributes.addFlashAttribute("message", "Booking deleted successfully.");
-        } catch (DataAccessException ex) {
-            redirectAttributes.addFlashAttribute("error", "Could not delete booking.");
+            redirectAttributes.addFlashAttribute(
+                    "message",
+                    "Booking deleted successfully."
+            );
+        } catch (DataAccessException | IllegalStateException ex) {
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    "Could not delete booking."
+            );
         }
 
         return "redirect:/admin";
@@ -312,7 +360,8 @@ public class AdminController {
             RedirectAttributes redirectAttributes) {
 
         try {
-            Map<String, Object> customer = customerDao.findByEmail(email);
+            Map<String, Object> customer =
+                    customerDao.findByEmail(email);
 
             if (customer == null) {
                 redirectAttributes.addFlashAttribute(
