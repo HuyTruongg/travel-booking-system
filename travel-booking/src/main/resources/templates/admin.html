@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+</head>
+<body>
+
+<h1>Admin Dashboard</h1>
+
+<p>
+    <a href="/">Bookings</a> |
+    <a href="/customer">Customer Account</a>
+</p>
+
+<p th:if="${message}" th:text="${message}"></p>
+<p th:if="${error}" th:text="${error}"></p>
+
+<h2>Airlines</h2>
+
+<form method="post" action="/admin/airlines/save">
+    <input type="number" name="id" placeholder="ID for update">
+    <input type="text" name="code" placeholder="Airline code" required>
+    <input type="text" name="name" placeholder="Airline name" required>
+    <input type="text" name="country" placeholder="Country" required>
+    <button type="submit">Save Airline</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Country</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="airline : ${airlines}">
+        <td th:text="${airline.airline_id}"></td>
+        <td th:text="${airline.airline_code}"></td>
+        <td th:text="${airline.airline_name}"></td>
+        <td th:text="${airline.country}"></td>
+        <td>
+            <form method="post" action="/admin/airlines/delete">
+                <input type="hidden"
+                       name="id"
+                       th:value="${airline.airline_id}">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>Flights</h2>
+
+<form method="post" action="/admin/flights/save">
+    <input type="number" name="id" placeholder="ID for update">
+
+    <select name="airlineId" required>
+        <option value="">Select Airline</option>
+        <option th:each="airline : ${airlines}"
+                th:value="${airline.airline_id}"
+                th:text="${airline.airline_name}">
+        </option>
+    </select>
+
+    <input type="text" name="flightNumber"
+           placeholder="Flight number" required>
+
+    <input type="text" name="departureCity"
+           placeholder="Departure city" required>
+
+    <input type="text" name="arrivalCity"
+           placeholder="Arrival city" required>
+
+    <label>Departure:</label>
+    <input type="datetime-local"
+           name="departureTime" required>
+
+    <label>Arrival:</label>
+    <input type="datetime-local"
+           name="arrivalTime" required>
+
+    <input type="number"
+           name="basePrice"
+           step="0.01"
+           placeholder="Base price"
+           required>
+
+    <input type="number"
+           name="availableSeats"
+           min="0"
+           placeholder="Available seats"
+           required>
+
+    <button type="submit">Save Flight</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Airline</th>
+        <th>Flight Number</th>
+        <th>Route</th>
+        <th>Departure</th>
+        <th>Seats</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="flight : ${flights}">
+        <td th:text="${flight.flight_id}"></td>
+        <td th:text="${flight.airline_name}"></td>
+        <td th:text="${flight.flight_number}"></td>
+        <td th:text="${flight.departure_city + ' to ' + flight.arrival_city}"></td>
+        <td th:text="${flight.departure_time}"></td>
+        <td th:text="${flight.available_seats}"></td>
+        <td>
+            <form method="post" action="/admin/flights/delete">
+                <input type="hidden"
+                       name="id"
+                       th:value="${flight.flight_id}">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>Hotels</h2>
+
+<form method="post" action="/admin/hotels/save">
+    <input type="number" name="id" placeholder="ID for update">
+    <input type="text" name="hotelName"
+           placeholder="Hotel name" required>
+    <input type="text" name="address"
+           placeholder="Street address" required>
+    <input type="text" name="city"
+           placeholder="City" required>
+    <input type="number" name="starRating"
+           min="1" max="5"
+           placeholder="Star rating" required>
+    <input type="text" name="phone"
+           placeholder="Phone" required>
+
+    <button type="submit">Save Hotel</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Address</th>
+        <th>City</th>
+        <th>Stars</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="hotel : ${hotels}">
+        <td th:text="${hotel.hotel_id}"></td>
+        <td th:text="${hotel.hotel_name}"></td>
+        <td th:text="${hotel.street_address}"></td>
+        <td th:text="${hotel.city}"></td>
+        <td th:text="${hotel.star_rating}"></td>
+        <td>
+            <form method="post" action="/admin/hotels/delete">
+                <input type="hidden"
+                       name="id"
+                       th:value="${hotel.hotel_id}">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>Rooms</h2>
+
+<form method="post" action="/admin/rooms/save">
+    <input type="number" name="id" placeholder="ID for update">
+
+    <select name="hotelId" required>
+        <option value="">Select Hotel</option>
+        <option th:each="hotel : ${hotels}"
+                th:value="${hotel.hotel_id}"
+                th:text="${hotel.hotel_name}">
+        </option>
+    </select>
+
+    <input type="text" name="roomNumber"
+           placeholder="Room number" required>
+
+    <select name="roomType" required>
+        <option value="">Select room type</option>
+        <option value="Single">Single</option>
+        <option value="Double">Double</option>
+        <option value="Suite">Suite</option>
+        <option value="Deluxe">Deluxe</option>
+    </select>
+
+    <input type="number"
+           name="pricePerNight"
+           step="0.01"
+           placeholder="Price per night"
+           required>
+
+    <input type="number"
+           name="maxGuests"
+           min="1"
+           placeholder="Maximum guests"
+           required>
+
+    <button type="submit">Save Room</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Hotel</th>
+        <th>Room Number</th>
+        <th>Type</th>
+        <th>Price</th>
+        <th>Maximum Guests</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="room : ${rooms}">
+        <td th:text="${room.room_id}"></td>
+        <td th:text="${room.hotel_name}"></td>
+        <td th:text="${room.room_number}"></td>
+        <td th:text="${room.room_type}"></td>
+        <td th:text="${room.price_per_night}"></td>
+        <td th:text="${room.max_guests}"></td>
+        <td>
+            <form method="post" action="/admin/rooms/delete">
+                <input type="hidden"
+                       name="id"
+                       th:value="${room.room_id}">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>Customers</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="customer : ${customers}">
+        <td th:text="${customer.customer_id}"></td>
+        <td th:text="${customer.first_name + ' ' + customer.last_name}"></td>
+        <td th:text="${customer.email}"></td>
+        <td th:text="${customer.phone}"></td>
+        <td>
+            <form method="post"
+                  action="/admin/customers/delete"
+                  onsubmit="return confirm('Delete this customer?');">
+                <input type="hidden"
+                       name="id"
+                       th:value="${customer.customer_id}">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>Bookings</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Customer</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Total</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="booking : ${bookings}">
+        <td th:text="${booking.booking_id}"></td>
+        <td th:text="${booking.customer_name}"></td>
+        <td th:text="${booking.booking_date}"></td>
+        <td th:text="${booking.booking_status}"></td>
+        <td th:text="${booking.total_amount}"></td>
+        <td>
+            <form method="post"
+                  action="/admin/bookings/delete"
+                  onsubmit="return confirm('Delete this booking?');">
+                <input type="hidden"
+                       name="id"
+                       th:value="${booking.booking_id}">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
