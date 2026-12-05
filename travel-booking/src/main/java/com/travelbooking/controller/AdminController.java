@@ -1,6 +1,8 @@
 package com.travelbooking.controller;
 
+import com.travelbooking.dao.CustomerDao;
 import com.travelbooking.service.AdminService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.dao.DataAccessException;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
@@ -11,15 +13,19 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Map;
 
 @Controller
 public class AdminController {
 
     private final AdminService adminService;
+    private final CustomerDao customerDao;
 
-    public AdminController(AdminService adminService) {
+    public AdminController(AdminService adminService, CustomerDao customerDao) {
         this.adminService = adminService;
+        this.customerDao = customerDao;
     }
 
     @GetMapping("/admin")
@@ -240,6 +246,168 @@ public class AdminController {
         }
 
         return "redirect:/admin";
+    }
+
+    @GetMapping("/customer")
+    public String customerPage(HttpSession session, Model model) {
+        Object customerId = session.getAttribute("customerId");
+
+        if (customerId != null) {
+            Map<String, Object> customer =
+                    customerDao.findById((Integer) customerId);
+
+            model.addAttribute("customer", customer);
+        }
+
+        return "customer";
+    }
+
+    @PostMapping("/customer/register")
+    public String registerCustomer(
+            @RequestParam String firstName,
+            @RequestParam String lastName,
+            @RequestParam String email,
+            @RequestParam String phone,
+            @RequestParam LocalDate dateOfBirth,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+            if (customerDao.emailExists(email, null)) {
+                redirectAttributes.addFlashAttribute(
+                        "error",
+                        "That email is already registered."
+                );
+                return "redirect:/customer";
+            }
+
+            int customerId = customerDao.insert(
+                    firstName,
+                    lastName,
+                    email,
+                    phone,
+                    dateOfBirth
+            );
+
+            session.setAttribute("customerId", customerId);
+
+            redirectAttributes.addFlashAttribute(
+                    "message",
+                    "Account created successfully."
+            );
+        } catch (DataAccessException ex) {
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    "Could not create the account."
+            );
+        }
+
+        return "redirect:/customer";
+    }
+
+    @PostMapping("/customer/sign-in")
+    public String signInCustomer(
+            @RequestParam String email,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+            Map<String, Object> customer = customerDao.findByEmail(email);
+
+            if (customer == null) {
+                redirectAttributes.addFlashAttribute(
+                        "error",
+                        "No account was found with that email."
+                );
+                return "redirect:/customer";
+            }
+
+            int customerId =
+                    ((Number) customer.get("customer_id")).intValue();
+
+            session.setAttribute("customerId", customerId);
+
+            redirectAttributes.addFlashAttribute(
+                    "message",
+                    "Signed in successfully."
+            );
+        } catch (DataAccessException ex) {
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    "Could not sign in."
+            );
+        }
+
+        return "redirect:/customer";
+    }
+
+    @PostMapping("/customer/profile/update")
+    public String updateCustomerProfile(
+            @RequestParam String firstName,
+            @RequestParam String lastName,
+            @RequestParam String email,
+            @RequestParam String phone,
+            @RequestParam LocalDate dateOfBirth,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+
+        Object customerId = session.getAttribute("customerId");
+
+        if (customerId == null) {
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    "Please sign in first."
+            );
+            return "redirect:/customer";
+        }
+
+        int id = (Integer) customerId;
+
+        try {
+            if (customerDao.emailExists(email, id)) {
+                redirectAttributes.addFlashAttribute(
+                        "error",
+                        "That email is already being used."
+                );
+                return "redirect:/customer";
+            }
+
+            customerDao.update(
+                    id,
+                    firstName,
+                    lastName,
+                    email,
+                    phone,
+                    dateOfBirth
+            );
+
+            redirectAttributes.addFlashAttribute(
+                    "message",
+                    "Profile updated successfully."
+            );
+        } catch (DataAccessException ex) {
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    "Could not update the profile."
+            );
+        }
+
+        return "redirect:/customer";
+    }
+
+    @PostMapping("/customer/sign-out")
+    public String signOut(
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+
+        session.invalidate();
+
+        redirectAttributes.addFlashAttribute(
+                "message",
+                "You have been signed out."
+        );
+
+        return "redirect:/customer";
     }
 
     private void loadData(Model model) {
