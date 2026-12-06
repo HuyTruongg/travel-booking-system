@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Database Error</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <nav><a href="/bookings">Bookings</a><a href="/flights/search">Flights</a><a href="/hotels/search">Hotels</a><a
+            href="/airlines">Airlines</a><a href="/customer">Account</a><a href="/admin">Admin</a></nav>
+
+    <h1>Database Error</h1>
+    <p class="error">The request could not be completed because of a database problem.
+        Make sure MySQL is running and local.properties has the right username and password,
+        then refresh this page.</p>
+    <p><small th:text="${details}"></small></p>
+</body>
+
+</html>
