@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Account</title>
+</head>
+<body>
+
+<h1>Customer Account</h1>
+
+<p>
+    <a href="/">Bookings</a> |
+    <a href="/admin">Admin Dashboard</a>
+</p>
+
+<p th:if="${message}" th:text="${message}"></p>
+<p th:if="${error}" th:text="${error}"></p>
+
+<div th:if="${customer == null}">
+    <h2>Sign In</h2>
+
+    <form method="post" action="/customer/sign-in">
+        <label>Email:</label>
+        <input type="email" name="email" required>
+        <button type="submit">Sign In</button>
+    </form>
+
+    <hr>
+
+    <h2>Create Account</h2>
+
+    <form method="post" action="/customer/register">
+        <label>First Name:</label>
+        <input type="text" name="firstName" required>
+        <br><br>
+
+        <label>Last Name:</label>
+        <input type="text" name="lastName" required>
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+        <br><br>
+
+        <label>Phone:</label>
+        <input type="text" name="phone" required>
+        <br><br>
+
+        <label>Date of Birth:</label>
+        <input type="date" name="dateOfBirth" required>
+        <br><br>
+
+        <button type="submit">Create Account</button>
+    </form>
+</div>
+
+<div th:if="${customer != null}">
+    <h2>My Profile</h2>
+
+    <form method="post" action="/customer/profile/update">
+        <label>First Name:</label>
+        <input type="text"
+               name="firstName"
+               th:value="${customer.first_name}"
+               required>
+        <br><br>
+
+        <label>Last Name:</label>
+        <input type="text"
+               name="lastName"
+               th:value="${customer.last_name}"
+               required>
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email"
+               name="email"
+               th:value="${customer.email}"
+               required>
+        <br><br>
+
+        <label>Phone:</label>
+        <input type="text"
+               name="phone"
+               th:value="${customer.phone}"
+               required>
+        <br><br>
+
+        <label>Date of Birth:</label>
+        <input type="date"
+               name="dateOfBirth"
+               th:value="${customer.date_of_birth}"
+               required>
+        <br><br>
+
+        <button type="submit">Update Profile</button>
+    </form>
+
+    <br>
+
+    <form method="post" action="/customer/sign-out">
+        <button type="submit">Sign Out</button>
+    </form>
+</div>
+
+</body>
+</html>
