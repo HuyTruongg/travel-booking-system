@@ -1,6 +1,6 @@
 -- =============================================================
 -- Travel Booking System - Seed Data
--- Run after schema.sql. Every table has at least 15 rows; no NULLs.
+-- Run after create_schema.sql. Every table has at least 15 rows; no NULLs.
 -- Rules the data follows (so it matches the application logic):
 --   * Booking.total_amount = sum(flight base_price x passengers x class factor)
 --                          + sum(room price_per_night x nights)
