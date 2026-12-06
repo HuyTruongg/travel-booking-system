@@ -1,15 +1,51 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bookings | Travel Booking</title><link rel="stylesheet" href="/style.css">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Bookings | Travel Booking</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
-<nav><a href="/bookings">Bookings</a><a href="/flights/search">Flights</a><a href="/hotels/search">Hotels</a><a href="/airlines">Airlines</a></nav>
-<main>
-<h1>Bookings &amp; payments</h1><p>Create a trip, review its details, and record a payment.</p>
-<p class="success" th:if="${message}" th:text="${message}"></p><p class="error" th:if="${error}" th:text="${error}"></p>
-<a href="/bookings/new">New booking</a>
-<div class="table-scroll"><table><thead><tr><th>Booking</th><th>Customer</th><th>Date</th><th>Status</th><th>Total (USD)</th><th></th></tr></thead><tbody>
-<tr th:each="b : ${bookings}"><td th:text="${b.booking_id}"></td><td th:text="${b.customer_name}"></td><td th:text="${b.booking_date}"></td><td th:text="${b.booking_status}"></td><td th:text="${b.total_amount}"></td><td><a th:href="@{/bookings/{id}(id=${b.booking_id})}">View details</a></td></tr>
-<tr th:if="${#lists.isEmpty(bookings)}"><td colspan="6">No bookings to display.</td></tr>
-</tbody></table></div><p>Class project demo: payments are database records; no money is charged.</p>
-</main></body></html>
+    <nav><a href="/bookings">Bookings</a><a href="/flights/search">Flights</a><a href="/hotels/search">Hotels</a><a
+            href="/airlines">Airlines</a><a href="/customer">Account</a><a href="/admin">Admin</a></nav>
+    <main>
+        <h1>Bookings &amp; payments</h1>
+        <p>Create a trip, review its details, and record a payment.</p>
+        <p class="success" th:if="${message}" th:text="${message}"></p>
+        <p class="error" th:if="${error}" th:text="${error}"></p>
+        <a href="/bookings/new">New booking</a>
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Booking</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Total (USD)</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="b : ${bookings}">
+                        <td th:text="${b.booking_id}"></td>
+                        <td th:text="${b.customer_name}"></td>
+                        <td th:text="${b.booking_date}"></td>
+                        <td th:text="${b.booking_status}"></td>
+                        <td th:text="${b.total_amount}"></td>
+                        <td><a th:href="@{/bookings/{id}(id=${b.booking_id})}">View details</a></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(bookings)}">
+                        <td colspan="6">No bookings to display.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p>Class project demo: payments are database records; no money is charged.</p>
+    </main>
+</body>
+
+</html>

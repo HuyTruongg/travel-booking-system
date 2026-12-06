@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Search Hotels</title>
-<link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
-<nav><a href="/bookings">Bookings</a><a href="/flights/search">Flights</a><a href="/hotels/search">Hotels</a><a href="/airlines">Airlines</a></nav>
+    <nav><a href="/bookings">Bookings</a><a href="/flights/search">Flights</a><a href="/hotels/search">Hotels</a><a
+            href="/airlines">Airlines</a><a href="/customer">Account</a><a href="/admin">Admin</a></nav>
 
     <h1>Search Hotels</h1>
 
@@ -31,26 +34,34 @@
 
     <p th:if="${rooms != null and rooms.isEmpty()}">No rooms available for these dates.</p>
 
-    <div class="table-scroll"><table th:if="${rooms != null and !rooms.isEmpty()}">
-        <tr>
-            <th>Hotel</th>
-            <th>Stars</th>
-            <th>Room</th>
-            <th>Type</th>
-            <th>Max guests</th>
-            <th>Price / night</th>
-            <th>Total for stay</th>
-        </tr>
-        <tr th:each="r : ${rooms}">
-            <td th:text="${r.hotelName}"></td>
-            <td th:text="${r.starRating}"></td>
-            <td th:text="${r.roomNumber}"></td>
-            <td th:text="${r.roomType}"></td>
-            <td th:text="${r.maxGuests}"></td>
-            <td th:text="${'$' + r.pricePerNight}"></td>
-            <td th:text="${'$' + r.totalPrice}"></td>
-        </tr>
-    </table></div>
+    <div class="table-scroll">
+        <table th:if="${rooms != null and !rooms.isEmpty()}">
+            <tr>
+                <th>Hotel</th>
+                <th>Stars</th>
+                <th>Room</th>
+                <th>Type</th>
+                <th>Max guests</th>
+                <th>Price / night</th>
+                <th>Total for stay</th>
+                <th></th>
+            </tr>
+            <tr th:each="r : ${rooms}">
+                <td th:text="${r.hotelName}"></td>
+                <td th:text="${r.starRating}"></td>
+                <td th:text="${r.roomNumber}"></td>
+                <td th:text="${r.roomType}"></td>
+                <td th:text="${r.maxGuests}"></td>
+                <td th:text="${'$' + r.pricePerNight}"></td>
+                <td th:text="${'$' + r.totalPrice}"></td>
+                <td><a th:href="@{/bookings/new(roomId=${r.roomId}, 
+                        checkIn=${checkIn}, 
+                        checkOut=${checkOut}, 
+                        guests=${guests})}">Book</a>
+                </td>
+            </tr>
+        </table>
+    </div>
 </body>
 
 </html>

@@ -1,9 +1,16 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Search Flights</title><link rel="stylesheet" href="/style.css">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search Flights</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
-<nav><a href="/bookings">Bookings</a><a href="/flights/search">Flights</a><a href="/hotels/search">Hotels</a><a href="/airlines">Airlines</a></nav>
+  <nav><a href="/bookings">Bookings</a><a href="/flights/search">Flights</a><a href="/hotels/search">Hotels</a><a
+      href="/airlines">Airlines</a><a href="/customer">Account</a><a href="/admin">Admin</a></nav>
 
   <h1>Search Flights</h1>
 
@@ -24,21 +31,32 @@
 
   <p th:if="${flights != null and flights.isEmpty()}">No flights found for this route and date.</p>
 
-  <div class="table-scroll"><table th:if="${flights != null and !flights.isEmpty()}">
-    <tr>
-      <th>Airline</th><th>Flight</th><th>From</th><th>To</th>
-      <th>Departs</th><th>Arrives</th><th>Price (per person)</th><th>Seats left</th>
-    </tr>
-    <tr th:each="f : ${flights}">
-      <td th:text="${f.airlineName}"></td>
-      <td th:text="${f.flightNumber}"></td>
-      <td th:text="${f.departureCity}"></td>
-      <td th:text="${f.arrivalCity}"></td>
-      <td th:text="${#temporals.format(f.departureTime, 'MMM d, HH:mm')}"></td>
-      <td th:text="${#temporals.format(f.arrivalTime, 'MMM d, HH:mm')}"></td>
-      <td th:text="${'$' + f.basePrice}"></td>
-      <td th:text="${f.availableSeats}"></td>
-    </tr>
-  </table></div>
+  <div class="table-scroll">
+    <table th:if="${flights != null and !flights.isEmpty()}">
+      <tr>
+        <th>Airline</th>
+        <th>Flight</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Departs</th>
+        <th>Arrives</th>
+        <th>Price (per person)</th>
+        <th>Seats left</th>
+        <th></th>
+      </tr>
+      <tr th:each="f : ${flights}">
+        <td th:text="${f.airlineName}"></td>
+        <td th:text="${f.flightNumber}"></td>
+        <td th:text="${f.departureCity}"></td>
+        <td th:text="${f.arrivalCity}"></td>
+        <td th:text="${#temporals.format(f.departureTime, 'MMM d, HH:mm')}"></td>
+        <td th:text="${#temporals.format(f.arrivalTime, 'MMM d, HH:mm')}"></td>
+        <td th:text="${'$' + f.basePrice}"></td>
+        <td th:text="${f.availableSeats}"></td>
+        <td><a th:href="@{/bookings/new(flightId=${f.flightId}, passengers=${passengers})}">Book</a></td>
+      </tr>
+    </table>
+  </div>
 </body>
+
 </html>

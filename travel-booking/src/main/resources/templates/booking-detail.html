@@ -1,17 +1,117 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Booking details | Travel Booking</title><link rel="stylesheet" href="/style.css">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Booking details | Travel Booking</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
-<nav><a href="/bookings">Bookings</a><a href="/flights/search">Flights</a><a href="/hotels/search">Hotels</a><a href="/airlines">Airlines</a></nav>
-<main>
-<h1 th:text="${'Booking #' + booking.booking_id}"></h1><p class="success" th:if="${message}" th:text="${message}"></p><p class="error" th:if="${error}" th:text="${error}"></p>
-<div><p>Customer ID: <strong th:text="${booking.customer_id}"></strong> · Booked: <span th:text="${booking.booking_date}"></span></p><p><span th:text="${booking.booking_status}"></span></p><h2>Total: $<span th:text="${booking.total_amount}"></span> USD</h2>
-<div><a th:if="${booking.booking_status == 'Pending'}" th:href="@{/bookings/{id}/edit(id=${booking.booking_id})}">Edit booking</a>
-<form th:if="${booking.booking_status != 'Cancelled'}" th:action="@{/bookings/{id}/cancel(id=${booking.booking_id})}" method="post" onsubmit="return confirm('Cancel this booking and mark completed payments refunded?')"><button>Cancel booking</button></form></div></div>
-<h2>Flights</h2><div class="table-scroll"><table><thead><tr><th>Flight</th><th>Route</th><th>Passengers</th><th>Class</th></tr></thead><tbody><tr th:each="f : ${flights}"><td th:text="${f.flight_number}"></td><td th:text="${f.departure_city + ' → ' + f.arrival_city}"></td><td th:text="${f.num_passengers}"></td><td th:text="${f.seat_class}"></td></tr><tr th:if="${#lists.isEmpty(flights)}"><td colspan="4">No flight.</td></tr></tbody></table></div>
-<h2>Hotel rooms</h2><div class="table-scroll"><table><thead><tr><th>Hotel / room</th><th>Check-in</th><th>Check-out</th><th>Guests</th></tr></thead><tbody><tr th:each="r : ${rooms}"><td th:text="${r.hotel_name + ' / ' + r.room_number}"></td><td th:text="${r.check_in_date}"></td><td th:text="${r.check_out_date}"></td><td th:text="${r.num_guests}"></td></tr><tr th:if="${#lists.isEmpty(rooms)}"><td colspan="4">No hotel room.</td></tr></tbody></table></div>
-<h2>Payments</h2><p>Demo only: records a payment or refund in MySQL. No real money is processed.</p>
-<div class="table-scroll"><table><thead><tr><th>ID</th><th>Amount (USD)</th><th>Method</th><th>Status</th><th>Date</th></tr></thead><tbody><tr th:each="p : ${payments}"><td th:text="${p.payment_id}"></td><td th:text="${p.amount}"></td><td th:text="${p.payment_method}"></td><td th:text="${p.payment_status}"></td><td th:text="${p.payment_date}"></td></tr><tr th:if="${#lists.isEmpty(payments)}"><td colspan="5">No payments recorded.</td></tr></tbody></table></div>
-<form th:if="${booking.booking_status == 'Pending'}" th:action="@{/bookings/{id}/pay(id=${booking.booking_id})}" method="post"><h2>Record full payment</h2><p><label>Method<select name="method" required><option th:each="m : ${methods}" th:text="${m}" th:value="${m}"></option></select></label></p><button th:text="${'Record $' + booking.total_amount + ' payment'}"></button></form>
-</main></body></html>
+    <nav><a href="/bookings">Bookings</a><a href="/flights/search">Flights</a><a href="/hotels/search">Hotels</a><a
+            href="/airlines">Airlines</a><a href="/customer">Account</a><a href="/admin">Admin</a></nav>
+    <main>
+        <h1 th:text="${'Booking #' + booking.booking_id}"></h1>
+        <p class="success" th:if="${message}" th:text="${message}"></p>
+        <p class="error" th:if="${error}" th:text="${error}"></p>
+        <div>
+            <p>Customer ID: <strong th:text="${booking.customer_id}"></strong> · Booked: <span
+                    th:text="${booking.booking_date}"></span></p>
+            <p><span th:text="${booking.booking_status}"></span></p>
+            <h2>Total: $<span th:text="${booking.total_amount}"></span> USD</h2>
+            <div><a th:if="${booking.booking_status == 'Pending'}"
+                    th:href="@{/bookings/{id}/edit(id=${booking.booking_id})}">Edit booking</a>
+                <form th:if="${booking.booking_status != 'Cancelled'}"
+                    th:action="@{/bookings/{id}/cancel(id=${booking.booking_id})}" method="post"
+                    onsubmit="return confirm('Cancel this booking and mark completed payments refunded?')">
+                    <button>Cancel booking</button>
+                </form>
+            </div>
+        </div>
+        <h2>Flights</h2>
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Flight</th>
+                        <th>Route</th>
+                        <th>Passengers</th>
+                        <th>Class</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="f : ${flights}">
+                        <td th:text="${f.flight_number}"></td>
+                        <td th:text="${f.departure_city + ' → ' + f.arrival_city}"></td>
+                        <td th:text="${f.num_passengers}"></td>
+                        <td th:text="${f.seat_class}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(flights)}">
+                        <td colspan="4">No flight.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <h2>Hotel rooms</h2>
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hotel / room</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Guests</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="r : ${rooms}">
+                        <td th:text="${r.hotel_name + ' / ' + r.room_number}"></td>
+                        <td th:text="${r.check_in_date}"></td>
+                        <td th:text="${r.check_out_date}"></td>
+                        <td th:text="${r.num_guests}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(rooms)}">
+                        <td colspan="4">No hotel room.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <h2>Payments</h2>
+        <p>Demo only: records a payment or refund in MySQL. No real money is processed.</p>
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Amount (USD)</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${payments}">
+                        <td th:text="${p.payment_id}"></td>
+                        <td th:text="${p.amount}"></td>
+                        <td th:text="${p.payment_method}"></td>
+                        <td th:text="${p.payment_status}"></td>
+                        <td th:text="${p.payment_date}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(payments)}">
+                        <td colspan="5">No payments recorded.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <form th:if="${booking.booking_status == 'Pending'}" th:action="@{/bookings/{id}/pay(id=${booking.booking_id})}"
+            method="post">
+            <h2>Record full payment</h2>
+            <p><label>Method<select name="method" required>
+                        <option th:each="m : ${methods}" th:text="${m}" th:value="${m}"></option>
+                    </select></label></p><button th:text="${'Record $' + booking.total_amount + ' payment'}"></button>
+        </form>
+    </main>
+</body>
+
+</html>

@@ -46,13 +46,11 @@ public class AdminController {
             adminService.saveAirline(id, code, name, country);
             redirectAttributes.addFlashAttribute(
                     "message",
-                    "Airline saved successfully."
-            );
+                    "Airline saved successfully.");
         } catch (DataAccessException | IllegalArgumentException ex) {
             redirectAttributes.addFlashAttribute(
                     "error",
-                    "Could not save airline."
-            );
+                    "Could not save airline.");
         }
 
         return "redirect:/admin";
@@ -67,13 +65,11 @@ public class AdminController {
             adminService.deleteAirline(id);
             redirectAttributes.addFlashAttribute(
                     "message",
-                    "Airline deleted successfully."
-            );
+                    "Airline deleted successfully.");
         } catch (DataAccessException ex) {
             redirectAttributes.addFlashAttribute(
                     "error",
-                    "This airline cannot be deleted because it is being used by a flight."
-            );
+                    "This airline cannot be deleted because it is being used by a flight.");
         }
 
         return "redirect:/admin";
@@ -86,12 +82,8 @@ public class AdminController {
             @RequestParam String flightNumber,
             @RequestParam String departureCity,
             @RequestParam String arrivalCity,
-            @RequestParam
-            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-            LocalDateTime departureTime,
-            @RequestParam
-            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-            LocalDateTime arrivalTime,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime departureTime,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime arrivalTime,
             @RequestParam BigDecimal basePrice,
             @RequestParam int availableSeats,
             RedirectAttributes redirectAttributes) {
@@ -106,18 +98,15 @@ public class AdminController {
                     departureTime,
                     arrivalTime,
                     basePrice,
-                    availableSeats
-            );
+                    availableSeats);
 
             redirectAttributes.addFlashAttribute(
                     "message",
-                    "Flight saved successfully."
-            );
+                    "Flight saved successfully.");
         } catch (DataAccessException | IllegalArgumentException ex) {
             redirectAttributes.addFlashAttribute(
                     "error",
-                    "Could not save flight."
-            );
+                    "Could not save flight.");
         }
 
         return "redirect:/admin";
@@ -132,13 +121,11 @@ public class AdminController {
             adminService.deleteFlight(id);
             redirectAttributes.addFlashAttribute(
                     "message",
-                    "Flight deleted successfully."
-            );
+                    "Flight deleted successfully.");
         } catch (DataAccessException ex) {
             redirectAttributes.addFlashAttribute(
                     "error",
-                    "This flight cannot be deleted because it is being used by a booking."
-            );
+                    "This flight cannot be deleted because it is being used by a booking.");
         }
 
         return "redirect:/admin";
@@ -161,18 +148,15 @@ public class AdminController {
                     address,
                     city,
                     starRating,
-                    phone
-            );
+                    phone);
 
             redirectAttributes.addFlashAttribute(
                     "message",
-                    "Hotel saved successfully."
-            );
+                    "Hotel saved successfully.");
         } catch (DataAccessException | IllegalArgumentException ex) {
             redirectAttributes.addFlashAttribute(
                     "error",
-                    "Could not save hotel."
-            );
+                    "Could not save hotel.");
         }
 
         return "redirect:/admin";
@@ -187,13 +171,11 @@ public class AdminController {
             adminService.deleteHotel(id);
             redirectAttributes.addFlashAttribute(
                     "message",
-                    "Hotel deleted successfully."
-            );
+                    "Hotel deleted successfully.");
         } catch (DataAccessException ex) {
             redirectAttributes.addFlashAttribute(
                     "error",
-                    "This hotel cannot be deleted because it has rooms or bookings."
-            );
+                    "This hotel cannot be deleted because it has rooms or bookings.");
         }
 
         return "redirect:/admin";
@@ -216,18 +198,15 @@ public class AdminController {
                     roomNumber,
                     roomType,
                     pricePerNight,
-                    maxGuests
-            );
+                    maxGuests);
 
             redirectAttributes.addFlashAttribute(
                     "message",
-                    "Room saved successfully."
-            );
+                    "Room saved successfully.");
         } catch (DataAccessException | IllegalArgumentException ex) {
             redirectAttributes.addFlashAttribute(
                     "error",
-                    "Could not save room."
-            );
+                    "Could not save room.");
         }
 
         return "redirect:/admin";
@@ -242,13 +221,11 @@ public class AdminController {
             adminService.deleteRoom(id);
             redirectAttributes.addFlashAttribute(
                     "message",
-                    "Room deleted successfully."
-            );
+                    "Room deleted successfully.");
         } catch (DataAccessException ex) {
             redirectAttributes.addFlashAttribute(
                     "error",
-                    "This room cannot be deleted because it is being used by a booking."
-            );
+                    "This room cannot be deleted because it is being used by a booking.");
         }
 
         return "redirect:/admin";
@@ -263,13 +240,11 @@ public class AdminController {
             adminService.deleteCustomer(id);
             redirectAttributes.addFlashAttribute(
                     "message",
-                    "Customer deleted successfully."
-            );
+                    "Customer deleted successfully.");
         } catch (DataAccessException | IllegalStateException ex) {
             redirectAttributes.addFlashAttribute(
                     "error",
-                    "Could not delete customer."
-            );
+                    "Could not delete customer.");
         }
 
         return "redirect:/admin";
@@ -284,13 +259,11 @@ public class AdminController {
             adminService.deleteBooking(id);
             redirectAttributes.addFlashAttribute(
                     "message",
-                    "Booking deleted successfully."
-            );
+                    "Booking deleted successfully.");
         } catch (DataAccessException | IllegalStateException ex) {
             redirectAttributes.addFlashAttribute(
                     "error",
-                    "Could not delete booking."
-            );
+                    "Could not delete booking.");
         }
 
         return "redirect:/admin";
@@ -301,10 +274,15 @@ public class AdminController {
         Object customerId = session.getAttribute("customerId");
 
         if (customerId != null) {
-            Map<String, Object> customer =
-                    customerDao.findById((Integer) customerId);
-
-            model.addAttribute("customer", customer);
+            try {
+                Map<String, Object> customer = customerDao.findById((Integer) customerId);
+                model.addAttribute("customer", customer);
+            } catch (IllegalArgumentException ex) {
+                // The signed-in customer was deleted (e.g. by an admin): sign them out
+                session.removeAttribute("customerId");
+                model.addAttribute("error",
+                        "Your account no longer exists. Please sign in or create a new account.");
+            }
         }
 
         return "customer";
@@ -324,8 +302,7 @@ public class AdminController {
             if (customerDao.emailExists(email, null)) {
                 redirectAttributes.addFlashAttribute(
                         "error",
-                        "That email is already registered."
-                );
+                        "That email is already registered.");
                 return "redirect:/customer";
             }
 
@@ -334,20 +311,17 @@ public class AdminController {
                     lastName,
                     email,
                     phone,
-                    dateOfBirth
-            );
+                    dateOfBirth);
 
             session.setAttribute("customerId", customerId);
 
             redirectAttributes.addFlashAttribute(
                     "message",
-                    "Account created successfully."
-            );
+                    "Account created successfully.");
         } catch (DataAccessException ex) {
             redirectAttributes.addFlashAttribute(
                     "error",
-                    "Could not create the account."
-            );
+                    "Could not create the account.");
         }
 
         return "redirect:/customer";
@@ -360,31 +334,26 @@ public class AdminController {
             RedirectAttributes redirectAttributes) {
 
         try {
-            Map<String, Object> customer =
-                    customerDao.findByEmail(email);
+            Map<String, Object> customer = customerDao.findByEmail(email);
 
             if (customer == null) {
                 redirectAttributes.addFlashAttribute(
                         "error",
-                        "No account was found with that email."
-                );
+                        "No account was found with that email.");
                 return "redirect:/customer";
             }
 
-            int customerId =
-                    ((Number) customer.get("customer_id")).intValue();
+            int customerId = ((Number) customer.get("customer_id")).intValue();
 
             session.setAttribute("customerId", customerId);
 
             redirectAttributes.addFlashAttribute(
                     "message",
-                    "Signed in successfully."
-            );
+                    "Signed in successfully.");
         } catch (DataAccessException ex) {
             redirectAttributes.addFlashAttribute(
                     "error",
-                    "Could not sign in."
-            );
+                    "Could not sign in.");
         }
 
         return "redirect:/customer";
@@ -405,8 +374,7 @@ public class AdminController {
         if (customerId == null) {
             redirectAttributes.addFlashAttribute(
                     "error",
-                    "Please sign in first."
-            );
+                    "Please sign in first.");
             return "redirect:/customer";
         }
 
@@ -416,8 +384,7 @@ public class AdminController {
             if (customerDao.emailExists(email, id)) {
                 redirectAttributes.addFlashAttribute(
                         "error",
-                        "That email is already being used."
-                );
+                        "That email is already being used.");
                 return "redirect:/customer";
             }
 
@@ -427,18 +394,15 @@ public class AdminController {
                     lastName,
                     email,
                     phone,
-                    dateOfBirth
-            );
+                    dateOfBirth);
 
             redirectAttributes.addFlashAttribute(
                     "message",
-                    "Profile updated successfully."
-            );
+                    "Profile updated successfully.");
         } catch (DataAccessException ex) {
             redirectAttributes.addFlashAttribute(
                     "error",
-                    "Could not update the profile."
-            );
+                    "Could not update the profile.");
         }
 
         return "redirect:/customer";
@@ -453,8 +417,7 @@ public class AdminController {
 
         redirectAttributes.addFlashAttribute(
                 "message",
-                "You have been signed out."
-        );
+                "You have been signed out.");
 
         return "redirect:/customer";
     }
